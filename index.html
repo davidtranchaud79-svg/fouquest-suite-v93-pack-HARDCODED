@@ -1,0 +1,79 @@
+<!doctype html><html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fouques’t Suite — v9.3</title>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5A0D0D">
+<link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script></head><body>
+<nav><div class="container"><div class="nav-left">
+<a href="#home" class="nav-link active">Accueil</a>
+<a href="#pertes" class="nav-link">Pertes</a>
+<a href="#journalier" class="nav-link">Journalier</a>
+<a href="#mensuel" class="nav-link">Inventaire Mensuel</a>
+<a href="#recettes" class="nav-link">Recettes</a>
+<a href="#rapports" class="nav-link">Rapports</a>
+</div><div class="nav-right"><span class="muted">API: hardcodée</span></div></div></nav>
+<div class="container">
+<section id="home" class="view"><h1>Fouques’t Suite — v9.3</h1>
+<p class="muted">PWA connectée à Google Apps Script & Google Sheets (URL en dur).</p>
+<div class="kpi" id="kpiBoxes">
+  <div class="box"><div class="muted">Pertes 7j (kg)</div><div id="kpiPertes" class="kpiVal">–</div></div>
+  <div class="box"><div class="muted">Valeur de stock</div><div id="kpiStock" class="kpiVal">–</div></div>
+  <div class="box"><div class="muted">% Avancement mensuel</div><div id="kpiMensuel" class="kpiVal">–</div></div>
+  <div class="box"><div class="muted">Top produit perdu</div><div id="kpiTop" class="kpiVal small">–</div></div>
+</div>
+<div class="muted" id="whoamiBox">Utilisateur : – | Rôle : –</div>
+<div style="height:220px;margin-top:16px;"><canvas id="chartPertes"></canvas></div>
+</section>
+
+<section id="pertes" class="view hidden"><h2>Déclarer une perte</h2>
+<div class="card"><div class="row">
+<div class="col2"><label>Produit</label><input id="perteProduit" placeholder="Saumon frais"></div>
+<div class="col1"><label>Quantité</label><input id="perteQte" type="number" step="0.001" placeholder="0.00"></div>
+<div class="col1"><label>Unité</label><select id="perteUnite"><option value="">—</option><option value="kg">kg</option><option value="l">l</option><option value="pcs">pcs</option></select></div>
+</div><div class="row">
+<div class="col1"><label>Motif</label><input id="perteMotif" placeholder="Surcuisson"></div>
+<div class="col1"><label>Zone</label><select id="perteZone"></select></div>
+</div><div class="row"><div class="col1"><button class="btn" id="btnPerte">Enregistrer</button></div>
+<div class="col1 right"><span id="perteStatus" class="muted"></span></div></div></div></section>
+
+<section id="journalier" class="view hidden"><h2>Mouvements journaliers</h2>
+<div class="card"><div class="row">
+<div class="col2"><label>Modèle de mouvement</label><select id="tmplSelect"></select></div>
+<div class="col1"><label>Quantité</label><input id="journalierQte" type="number" step="0.001" placeholder="0.00"></div>
+</div><div class="row"><div class="col1"><button class="btn" id="btnJournalier">Enregistrer</button></div>
+<div class="col1 right"><span id="journalierStatus" class="muted"></span></div></div></div></section>
+
+<section id="mensuel" class="view hidden"><h2>Inventaire mensuel</h2>
+<div class="card"><div class="row">
+<div class="col1"><label>Mois (AAAA-MM)</label><input id="mensuelPeriode" placeholder="2025-09"></div>
+<div class="col1"><label>Zone</label><select id="mensuelZone"></select></div>
+</div><div class="row">
+<div class="col2"><label>Produit</label><input id="invProd" placeholder="Beurre doux"></div>
+<div class="col1"><label>Unité</label><select id="invUnite"><option value="kg">kg</option><option value="l">l</option><option value="pcs">pcs</option></select></div>
+<div class="col1"><label>Quantité</label><input id="invQte" type="number" step="0.001" placeholder="0.00"></div>
+<div class="col1"><label>Prix (optionnel)</label><input id="invPrix" type="number" step="0.01" placeholder="0.00"></div>
+</div><div class="row"><div class="col1">
+<button class="btn" id="btnInvAdd">Ajouter la ligne</button>
+<button class="btn outline" id="btnInvValider">Valider zone</button>
+</div><div class="col1 right"><span id="mensuelStatus" class="muted"></span></div></div>
+<div style="margin-top:10px"><h3>Lignes enregistrées</h3><div id="invList" class="muted">—</div></div></div></section>
+
+<section id="recettes" class="view hidden"><h2>Recettes</h2>
+<div class="card"><div class="row">
+<div class="col1"><label>Catégorie</label><select id="recetteCat"></select></div>
+<div class="col2"><label>Recette</label><select id="recetteSelect"></select></div>
+<div class="col1"><label>Portions (x)</label><input id="recetteMult" type="number" min="1" value="1"></div>
+</div><div class="row"><div class="col2"><label>Rechercher</label><input id="recetteSearch" placeholder="Nom, catégorie, allergènes…"></div></div>
+<div id="recetteDetail" style="margin-top:14px"></div></div></section>
+
+<section id="rapports" class="view hidden"><h2>Rapports</h2>
+<div class="card"><div class="row">
+<div class="col1"><label>Période (AAAA-MM)</label><input id="rPeriode" placeholder="2025-09"></div>
+<div class="col1"><label>Type</label><select id="rType"><option value="pdf_mensuel">PDF mensuel</option><option value="excel_complet">Excel complet</option></select></div>
+</div><div class="row"><div class="col1"><button class="btn" id="btnRapport">Générer</button></div>
+<div class="col1 right"><span id="rapportStatus" class="muted"></span></div></div>
+<div id="rapportLink" class="hidden"><a id="rapportA" href="#" target="_blank" class="btn outline">Ouvrir le rapport</a></div></div></section>
+
+<div class="footer">© Fouques’t Suite — PWA v9.3</div></div>
+
+<script src="app.js"></script></body></html>

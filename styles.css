@@ -1,0 +1,20 @@
+html,body{margin:0;background:#F5F3EF;color:#222;font-family:system-ui,-apple-system,Segoe UI,Roboto}
+a{color:#5A0D0D;text-decoration:none}
+.container{max-width:980px;margin:0 auto;padding:16px}
+nav{position:sticky;top:0;background:#5A0D0D;color:#fff;padding:10px 0;z-index:5}
+nav .container{display:flex;align-items:center;justify-content:space-between}
+nav a{color:#fff;margin-right:10px;padding:6px 10px;border-radius:8px}
+nav a.active,nav a:hover{background:rgba(255,255,255,.15)}
+.card{background:#fff;border-radius:10px;padding:14px;box-shadow:0 1px 3px rgba(0,0,0,.07)}
+.btn{background:#5A0D0D;color:#fff;border:none;padding:10px 14px;border-radius:8px;cursor:pointer}
+.btn.outline{background:transparent;color:#5A0D0D;border:1px solid #5A0D0D}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.col1{flex:1 0 180px}.col2{flex:2 0 280px}
+input,select{padding:10px;border-radius:8px;border:1px solid #ddd;width:100%}
+label{font-size:13px;color:#333}
+.muted{color:#666;font-size:12px}
+.kpi{display:flex;gap:12px;flex-wrap:wrap;margin:12px 0}
+.kpi .box{flex:1 0 160px;background:#FFF8E7;color:#5A0D0D;padding:14px;border-radius:10px}
+.kpiVal{font-size:24px}.kpiVal.small{font-size:18px}
+.hidden{display:none}
+.footer{text-align:center;padding:30px 0;color:#777;font-size:12px}
